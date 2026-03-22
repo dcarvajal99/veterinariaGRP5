@@ -1,0 +1,78 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Pacientes - Veterinaria Grupo 5</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" type="text/css" href="/style.css">
+    <style>
+        .list-container { margin-top: 2rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 0.75rem; border-bottom: 1px solid var(--border-color); text-align: left; }
+        th { background-color: var(--background-color); color: var(--primary-color); }
+        .nav-link { display: inline-block; margin-bottom: 1rem; color: var(--primary-hover); text-decoration: none; font-weight: bold; }
+        .nav-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container home-container">
+        <a href="/home" class="nav-link">&larr; Volver al Inicio</a>
+        
+        <h2>Gestión de Pacientes</h2>
+        
+        <form th:action="@{/pacientes}" th:object="${nuevoPaciente}" method="post">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label>Nombre Mascota</label>
+                    <input type="text" th:field="*{nombre}" required />
+                </div>
+                <div>
+                    <label>Especie</label>
+                    <input type="text" th:field="*{especie}" required />
+                </div>
+                <div>
+                    <label>Raza</label>
+                    <input type="text" th:field="*{raza}" required />
+                </div>
+                <div>
+                    <label>Edad</label>
+                    <input type="number" th:field="*{edad}" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 4px;" required />
+                </div>
+                <div style="grid-column: span 2;">
+                    <label>Dueño</label>
+                    <input type="text" th:field="*{dueno}" required />
+                </div>
+            </div>
+            <div>
+                <input type="submit" value="Registrar Paciente" />
+            </div>
+        </form>
+
+        <div class="list-container">
+            <h3>Pacientes Registrados</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Especie</th>
+                        <th>Raza</th>
+                        <th>Edad</th>
+                        <th>Dueño</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="p : ${pacientes}">
+                        <td th:text="${p.nombre}"></td>
+                        <td th:text="${p.especie}"></td>
+                        <td th:text="${p.raza}"></td>
+                        <td th:text="${p.edad}"></td>
+                        <td th:text="${p.dueno}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(pacientes)}">
+                        <td colspan="5" style="text-align: center; color: #777;">Aún no hay pacientes registrados.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

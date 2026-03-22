@@ -1,0 +1,78 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Citas - Veterinaria Grupo 5</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" type="text/css" href="/style.css">
+    <style>
+        .list-container { margin-top: 2rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 0.75rem; border-bottom: 1px solid var(--border-color); text-align: left; }
+        th { background-color: var(--background-color); color: var(--primary-color); }
+        .nav-link { display: inline-block; margin-bottom: 1rem; color: var(--primary-hover); text-decoration: none; font-weight: bold; }
+        .nav-link:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container home-container">
+        <a href="/home" class="nav-link">&larr; Volver al Inicio</a>
+        
+        <h2>Gestión de Citas</h2>
+        
+        <form th:action="@{/citas}" th:object="${nuevaCita}" method="post">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label>Fecha</label>
+                    <input type="date" th:field="*{fecha}" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 4px;" required />
+                </div>
+                <div>
+                    <label>Hora</label>
+                    <input type="time" th:field="*{hora}" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 4px;" required />
+                </div>
+                <div>
+                    <label>Paciente</label>
+                    <input type="text" th:field="*{paciente}" placeholder="Nombre de la mascota" required />
+                </div>
+                <div>
+                    <label>Veterinario</label>
+                    <input type="text" th:field="*{veterinario}" placeholder="Dr. asignado" required />
+                </div>
+                <div style="grid-column: span 2;">
+                    <label>Motivo</label>
+                    <input type="text" th:field="*{motivo}" required />
+                </div>
+            </div>
+            <div>
+                <input type="submit" value="Programar Cita" />
+            </div>
+        </form>
+
+        <div class="list-container">
+            <h3>Citas Programadas</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Paciente</th>
+                        <th>Veterinario</th>
+                        <th>Motivo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="c : ${citas}">
+                        <td th:text="${c.fecha}"></td>
+                        <td th:text="${c.hora}"></td>
+                        <td th:text="${c.paciente}"></td>
+                        <td th:text="${c.veterinario}"></td>
+                        <td th:text="${c.motivo}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(citas)}">
+                        <td colspan="5" style="text-align: center; color: #777;">Aún no hay citas programadas.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

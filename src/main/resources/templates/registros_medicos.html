@@ -1,0 +1,81 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registros Médicos - Veterinaria Grupo 5</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" type="text/css" href="/style.css">
+    <style>
+        .list-container { margin-top: 2rem; overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        th, td { padding: 0.75rem; border-bottom: 1px solid var(--border-color); text-align: left; }
+        th { background-color: var(--background-color); color: var(--primary-color); }
+        .nav-link { display: inline-block; margin-bottom: 1rem; color: var(--primary-hover); text-decoration: none; font-weight: bold; }
+        .nav-link:hover { text-decoration: underline; }
+        .form-grid { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+        textarea { width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: 4px; box-sizing: border-box; font-family: inherit; }
+    </style>
+</head>
+<body>
+    <div class="container home-container">
+        <a href="/home" class="nav-link">&larr; Volver al Inicio</a>
+        
+        <h2>Historial Médico Clínico</h2>
+        <p style="font-size: 0.85rem; color: #666; margin-bottom: 1rem;">Acceso exclusivo para rol Veterinario.</p>
+        
+        <form th:action="@{/registros_medicos}" th:object="${nuevoRegistro}" method="post">
+            <div class="form-grid">
+                <div>
+                    <label>Nombre Mascota</label>
+                    <input type="text" th:field="*{nombreMascota}" required />
+                </div>
+                <div>
+                    <label>Diagnóstico</label>
+                    <textarea th:field="*{diagnostico}" rows="3" required></textarea>
+                </div>
+                <div>
+                    <label>Tratamiento</label>
+                    <textarea th:field="*{tratamiento}" rows="2" required></textarea>
+                </div>
+                <div>
+                    <label>Medicamentos Recetados</label>
+                    <textarea th:field="*{medicamentosRecetados}" rows="2"></textarea>
+                </div>
+                <div>
+                    <label>Notas Médicas</label>
+                    <textarea th:field="*{notasMedicas}" rows="3"></textarea>
+                </div>
+            </div>
+            <div>
+                <input type="submit" value="Guardar Registro Clínico" />
+            </div>
+        </form>
+
+        <div class="list-container">
+            <h3>Registros Guardados</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Mascota</th>
+                        <th>Diagnóstico</th>
+                        <th>Tratamiento</th>
+                        <th>Medicinas</th>
+                        <th>Notas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="r : ${registros}">
+                        <td th:text="${r.nombreMascota}"></td>
+                        <td th:text="${r.diagnostico}"></td>
+                        <td th:text="${r.tratamiento}"></td>
+                        <td th:text="${r.medicamentosRecetados}"></td>
+                        <td th:text="${r.notasMedicas}"></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(registros)}">
+                        <td colspan="5" style="text-align: center; color: #777;">No hay registros médicos cargados.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

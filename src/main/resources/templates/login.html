@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="https://www.thymeleaf.org">
+    <head>
+        <title>Login - Veterinaria Grupo 5</title>
+        <link rel="stylesheet" type="text/css" href="/style.css">
+    </head>
+    <body>
+        <div class="container">
+            <h2>Acceso Veterinaria Grupo 5</h2>
+            
+            <div th:if="${param.error}" class="alert alert-error">
+                Usuario o contraseña inválidos.
+            </div>
+            <div th:if="${param.logout}" class="alert alert-success">
+                Has cerrado sesión correctamente.
+            </div>
+            
+            <form th:action="@{/login}" method="post">
+                <div>
+                    <label>Usuario</label>
+                    <input type="text" name="username" placeholder="Ingresa tu usuario" required/>
+                </div>
+                <div>
+                    <label>Contraseña</label>
+                    <input type="password" name="password" placeholder="Ingresa tu contraseña" required/>
+                </div>
+                <div>
+                    <input type="submit" value="Ingresar"/>
+                </div>
+            </form>
+        </div>
+    </body>
+</html>
