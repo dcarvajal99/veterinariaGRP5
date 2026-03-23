@@ -3,36 +3,109 @@
 <head>
     <title>Bienvenido - Veterinaria Grupo 5</title>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="icon" type="image/png" href="/img/logo.png" />
     <link rel="stylesheet" type="text/css" href="/style.css">
 </head>
-<body>
-    <div class="container home-container">
-        <h1 th:text="|Bienvenido a ${name}!|"></h1>
-        
-        <div sec:authorize="isAuthenticated()">
-            <h2 th:inline="text">¡Hola <span th:remove="tag" sec:authentication="name"></span>!</h2>
-            <p>Has ingresado al sistema correctamente. La seguridad está implementada con Spring Security.</p>
-            
-            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
-                <a href="/pacientes" style="padding: 0.75rem; background-color: var(--primary-color); color: white; border-radius: 4px; text-decoration: none; flex: 1; text-align: center; font-weight: bold;">Gestión de Pacientes</a>
-                <a href="/citas" style="padding: 0.75rem; background-color: var(--primary-hover); color: white; border-radius: 4px; text-decoration: none; flex: 1; text-align: center; font-weight: bold;">Programar Citas</a>
-            </div>
-
-            <div style="display: flex; gap: 1rem; margin-top: 1rem;">
-                <a sec:authorize="hasAnyRole('VET', 'ADMIN')" href="/registros_medicos" style="padding: 0.75rem; background-color: #17a2b8; color: white; border-radius: 4px; text-decoration: none; flex: 1; text-align: center; font-weight: bold;">Historial Clínico (Vet)</a>
-                <a sec:authorize="hasAnyRole('USER', 'ADMIN')" href="/facturas" style="padding: 0.75rem; background-color: #28a745; color: white; border-radius: 4px; text-decoration: none; flex: 1; text-align: center; font-weight: bold;">Facturación (Caja)</a>
-            </div>
-
-            <form th:action="@{/logout}" method="post" style="margin-top: 2rem;">
-                <input type="submit" value="Cerrar Sesión" style="background-color: var(--error-color);" />
-            </form>
+<body class="landing-body">
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="nav-logo">
+            <svg viewBox="0 0 250 60" height="50" xmlns="http://www.w3.org/2000/svg">
+                <rect x="15" y="5" width="20" height="50" rx="4" fill="#0056b3"/>
+                <rect x="0" y="20" width="50" height="20" rx="4" fill="#0056b3"/>
+                <circle cx="25" cy="30" r="6" fill="#ffffff"/>
+                <circle cx="16" cy="20" r="3" fill="#ffffff"/>
+                <circle cx="25" cy="16" r="3" fill="#ffffff"/>
+                <circle cx="34" cy="20" r="3" fill="#ffffff"/>
+                <text x="65" y="40" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="28" fill="#333333">VET<tspan fill="#0056b3">GRUPO 5</tspan></text>
+            </svg>
         </div>
-        
-        <div sec:authorize="!isAuthenticated()">
-            <p>No has iniciado sesión. Puedes acceder a las áreas protegidas iniciando sesión.</p>
-            <form th:action="@{/login}" method="get" style="margin-top: 2rem;">
-                <input type="submit" value="Ir a Iniciar Sesión" />
+        <nav class="nav-links">
+            <a href="/" class="nav-item">Inicio</a>
+            <!-- If NOT authenticated -->
+            <a sec:authorize="!isAuthenticated()" href="/login" class="nav-btn">Ingresar</a>
+            <!-- If authenticated -->
+            <form sec:authorize="isAuthenticated()" th:action="@{/logout}" method="post" style="display:inline;">
+                <input type="submit" value="Cerrar Sesión" class="nav-btn btn-danger" />
             </form>
+        </nav>
+    </header>
+
+    <!-- CONTENT FOR UNAUTHENTICATED USERS (LANDING PAGE) -->
+    <div sec:authorize="!isAuthenticated()">
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>Servicios Veterinarios de Excelencia</h1>
+                <p>Cuidando a los que más quieres con el mejor equipo médico especializado en medicina preventiva y tratamientos avanzados.</p>
+                <a href="/login" class="hero-btn">Solicitar Ayuda (Ingreso)</a>
+            </div>
+        </section>
+
+        <section class="services-container">
+            <h2 class="section-title">Nuestros Servicios Destacados</h2>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <img src="/img/Diseno-sin-titulo-2025-03-25T174405.336.jpg" alt="Consulta General" />
+                    <div class="card-content">
+                        <h3>Consulta General y Exámenes</h3>
+                        <p>Realizamos revisiones completas utilizando equipos de última generación para llegar a diagnósticos certeros rápidamente.</p>
+                    </div>
+                </div>
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <img src="/img/Diseno-sin-titulo-2025-03-25T174633.372.jpg" alt="Cirugía y Procedimientos" />
+                    <div class="card-content">
+                        <h3>Cirugía y Especialidades</h3>
+                        <p>Pabellones estériles y con tecnología de monitoreo constante para garantizar el bienestar de la mascota durante la intervención.</p>
+                    </div>
+                </div>
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <img src="/img/Diseno-sin-titulo-2025-03-25T174748.799.jpg" alt="Odontología" />
+                    <div class="card-content">
+                        <h3>Salud Dental Veterinaria</h3>
+                        <p>Tratamientos profilácticos, destartrajes y curaciones bucales para prevenir enfermedades graves y mejorar el aliento de tu mascota.</p>
+                    </div>
+                </div>
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <img src="/img/Diseno-sin-titulo-2025-03-25T174939.171.jpg" alt="Radiografía" />
+                    <div class="card-content">
+                        <h3>Imagenología Avanzada</h3>
+                        <p>Nuestro centro de imágenes nos aporta precisión. Ofrecemos rayos X digitales, ecografías y tomografías diagnósticas.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <footer class="footer">
+            <svg viewBox="0 0 250 60" height="40" xmlns="http://www.w3.org/2000/svg" class="footer-logo">
+                <rect x="15" y="5" width="20" height="50" rx="4" fill="#ffffff"/>
+                <rect x="0" y="20" width="50" height="20" rx="4" fill="#ffffff"/>
+                <circle cx="25" cy="30" r="6" fill="#333333"/>
+                <circle cx="16" cy="20" r="3" fill="#333333"/>
+                <circle cx="25" cy="16" r="3" fill="#333333"/>
+                <circle cx="34" cy="20" r="3" fill="#333333"/>
+                <text x="65" y="40" font-family="'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="28" fill="#ffffff">VET<tspan fill="#4da3ff">GRUPO 5</tspan></text>
+            </svg>
+            <p>&copy; 2026 Veterinaria Grupo 5. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+    <!-- CONTENT FOR AUTHENTICATED USERS (DASHBOARD) -->
+    <div sec:authorize="isAuthenticated()" class="container home-container internal-dash">
+        <h2 th:inline="text">¡Bienvenido al sistema, <span th:remove="tag" sec:authentication="name"></span>!</h2>
+        <p>Has ingresado a tu área de trabajo en la Veterinaria. Selecciona la herramienta que deseas usar:</p>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+            <a href="/pacientes" class="action-btn">Gestión de Pacientes</a>
+            <a href="/citas" class="action-btn btn-alt">Programar Citas</a>
+        </div>
+
+        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+            <a sec:authorize="hasAnyRole('VET', 'ADMIN')" href="/registros_medicos" class="action-btn btn-vet">Historial Clínico (Vet)</a>
+            <a sec:authorize="hasAnyRole('USER', 'ADMIN')" href="/facturas" class="action-btn btn-fin">Facturación (Caja)</a>
         </div>
     </div>
 </body>

@@ -24,6 +24,7 @@ public class WebSecurityConfig {
             .authorizeHttpRequests((requests) -> requests
                 .requestMatchers("/", "/home").permitAll()
                 .requestMatchers("/**.css").permitAll()
+                .requestMatchers("/img/**").permitAll()
                 .anyRequest().authenticated()
             )
             .formLogin((form) -> form
